@@ -1,6 +1,7 @@
 import 'package:bmi_image_app/resticustoms.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'dart:math';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -10,7 +11,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  //  property
+  //  Property
   late FixedExtentScrollController controller1;
   late FixedExtentScrollController controller2;
   late int inputHeight;
@@ -20,6 +21,9 @@ class _HomeState extends State<Home> {
   late String finalBMIImageAddress;
   late List<String> bmiResult;
   late List<String> bmiImages;
+  late int randomOne;
+  late int randomTwo;
+  late int randomThree;
 
   @override
   void initState() {
@@ -38,6 +42,8 @@ class _HomeState extends State<Home> {
       'images/underweight.png',
     ];
     bmiCalcuation(inputHeight, inputWeight);
+    randomOne = 0;
+    randomTwo = 0;
   }
 
   @override
@@ -53,6 +59,28 @@ class _HomeState extends State<Home> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            restiButtons(
+              onPressed: () {
+                randomOne = Random().nextInt(50);
+                randomTwo = Random().nextInt(100);
+                inputHeight = randomOne;
+                inputWeight = randomTwo;
+                controller1.animateToItem(
+                  randomOne,
+                  duration: Duration(milliseconds: 500),
+                  curve: Curves.easeOut,
+                );
+
+                controller2.animateToItem(
+                  randomTwo,
+                  duration: Duration(milliseconds: 500),
+                  curve: Curves.easeOut,
+                );
+                bmiCalcuation(inputHeight, inputWeight);
+                setState(() {});
+              },
+              buttonText: '신장, 몸무게 랜덤으로 설정',
+            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
